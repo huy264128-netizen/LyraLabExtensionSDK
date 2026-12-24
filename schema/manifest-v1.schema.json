@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LyraLab extension manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "version", "description"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]{0,23}$" },
+    "name": { "$ref": "#/$defs/label", "maxLength": 64 },
+    "version": { "$ref": "#/$defs/label", "maxLength": 32 },
+    "description": { "$ref": "#/$defs/label", "maxLength": 512 },
+    "tools": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/tool" }
+    },
+    "selectionActions": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/selectionAction" }
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "string",
+      "pattern": "\\S",
+      "not": { "pattern": "[\\u0000-\\u001f\\u007f-\\u009f]" }
+    },
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+    "selectionAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "title"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "title": { "$ref": "#/$defs/label", "maxLength": 64 }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "parameters"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "description": { "$ref": "#/$defs/label", "maxLength": 1024 },
+        "parameters": { "$ref": "#/$defs/parameters" }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "properties", "additionalProperties"],
+      "properties": {
+        "type": { "const": "object" },
+        "additionalProperties": { "const": false },
+        "properties": {
+          "type": "object",
+          "maxProperties": 32,
+          "propertyNames": { "$ref": "#/$defs/identifier" },
+          "additionalProperties": { "$ref": "#/$defs/parameter" }
+        },
+        "required": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["string", "integer", "number", "boolean"] },
+        "description": { "$ref": "#/$defs/label", "maxLength": 512 }
+      }
+    }
+  }
+}

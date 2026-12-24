@@ -1,0 +1,23 @@
+{
+  "id": "textstats",
+  "name": "Text statistics",
+  "version": "1.0.0",
+  "description": "Count Unicode code points, UTF-8 bytes and lines.",
+  "tools": [
+    {
+      "name": "count",
+      "description": "Count Unicode code points, UTF-8 bytes and lines in text.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string" }
+        },
+        "required": ["text"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "selectionActions": [
+    { "name": "count", "title": "Count selected text" }
+  ]
+}
